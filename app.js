@@ -189,7 +189,7 @@
     const R = 6381372, RAD = Math.PI / 180, BB = [[-20004297.151525836, -12671671.123330014], [20026572.39474939, 6930392.025135122]], MW = 900, MH = 440.70631074413296, CM = 11.5;
     const proj = (lat, lng) => { if (lng < -180 + CM) lng += 360; const x = R * (lng - CM) * RAD, y = -R * Math.log(Math.tan((45 + .4 * lat) * RAD)) / .8; return [(x - BB[0][0]) / (BB[1][0] - BB[0][0]) * MW, (y - BB[0][1]) / (BB[1][1] - BB[0][1]) * MH]; };
     const NS = 'http://www.w3.org/2000/svg';
-    const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+    const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) { if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); } parent && parent.appendChild(e); return e; };
     const svg = $('[data-dest-svg]'), gLand = $('[data-dest-land]'), gArcs = $('[data-dest-arcs]'), gPins = $('[data-dest-pins]');
     const tip = $('[data-dest-tip]'), list = $('[data-dest-list]'), regBox = $('[data-dest-regions]');
     const home = proj(30.6, 31.6);
@@ -255,7 +255,7 @@
     });
     renderList(); paint();
 
-    // country shapes: loaded when the section comes near, from the jsvectormap "world" file (MIT licence)
+    // country shapes: loaded when the section comes near, from the self-hosted jsvectormap "world" file (MIT licence)
     const drawLand = () => {
       const W = window.__WORLD; if (!W || !W.paths) return;
       for (const k in W.paths) {
@@ -273,8 +273,8 @@
       if (!es.some((e) => e.isIntersecting)) return;
       lazy.disconnect();
       const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.3/maps/world.js';
-      s.async = true; s.crossOrigin = 'anonymous';
+      s.src = 'vendor/jsvectormap-world-1.5.3.js';
+      s.async = true;
       s.onload = drawLand; s.onerror = () => sec.classList.add('dest--noland');
       document.head.appendChild(s);
     }, { rootMargin: '600px 0px' });

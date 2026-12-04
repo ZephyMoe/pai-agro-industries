@@ -3,6 +3,9 @@
    ai (shows the "AI-generated illustration" tag), tint (backdrop colour when there is no img).
    Crop stills: generated with Google Flow (Nano Banana 2.1), cream theme, 4 Dec 2026; the older dark set is in media/_previous-dark/.
    Journey stills and clips: generated with Higgsfield, except stage 3 (packing), which is real footage. */
+// Receives the self-hosted world map data (vendor/jsvectormap-world-1.5.3.js) for the destinations map.
+window.jsVectorMap = { addMap: (n, m) => { window.__WORLD = m; } };
+
 window.PAI_MEDIA = {
   crops: {
     citrus:      { img: 'media/citrus.jpg', ai: true },
