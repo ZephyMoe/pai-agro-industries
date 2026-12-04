@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body data-crop="citrus">
 
@@ -24,6 +24,7 @@
   <nav class="bar__nav" aria-label="Sections">
     <a href="#journey">Journey</a>
     <a href="#season">Season</a>
+    <a href="#destinations">Markets</a>
     <a href="#cartons">Cartons</a>
     <a href="#quality">Quality</a>
     <a href="#group">Group</a>
@@ -36,6 +37,7 @@
   <a href="#top" data-label="Crops"></a>
   <a href="#journey" data-label="Journey"></a>
   <a href="#season" data-label="Season"></a>
+  <a href="#destinations" data-label="Markets"></a>
   <a href="#cartons" data-label="Cartons"></a>
   <a href="#quality" data-label="Quality"></a>
   <a href="#enquiry" data-label="Enquiry"></a>
@@ -63,13 +65,17 @@
   <ul class="stage__facts" aria-label="Key facts">
     <li><b>2,000</b><span>hectares of our own orange farms</span></li>
     <li><b>70,000</b><span>tons of oranges a year</span></li>
-    <li><b>80,000</b><span>tons packed per season, at capacity</span></li>
+    <li><b>60,000</b><span>tons packed per season, at capacity</span></li>
   </ul>
 
   <div class="dock" role="tablist" aria-label="Choose a crop">
     <button role="tab" class="dock__btn" data-crop="citrus" aria-selected="true"><i></i><span>Citrus</span></button>
+    <button role="tab" class="dock__btn" data-crop="mandarins" aria-selected="false"><i></i><span>Mandarins</span></button>
+    <button role="tab" class="dock__btn" data-crop="lemons" aria-selected="false"><i></i><span>Lemons</span></button>
     <button role="tab" class="dock__btn" data-crop="grapes" aria-selected="false"><i></i><span>Grapes</span></button>
     <button role="tab" class="dock__btn" data-crop="pomegranate" aria-selected="false"><i></i><span>Pomegranate</span></button>
+    <button role="tab" class="dock__btn" data-crop="dates" aria-selected="false"><i></i><span>Dates</span></button>
+    <button role="tab" class="dock__btn" data-crop="garlic" aria-selected="false"><i></i><span>Garlic</span></button>
     <button role="tab" class="dock__btn" data-crop="onions" aria-selected="false"><i></i><span>Onions</span></button>
     <button role="tab" class="dock__btn" data-crop="sweetpotato" aria-selected="false"><i></i><span>Sweet potato</span></button>
   </div>
@@ -119,7 +125,7 @@
       <b data-s-month>January</b>
       <ul>
         <li data-s-navel class="on"><i></i>Navel <span>December to January</span></li>
-        <li data-s-valencia class="on"><i></i>Valencia <span>January to May</span></li>
+        <li data-s-valencia class="on"><i></i>Valencia <span>January to June</span></li>
       </ul>
       <p data-s-note>Both varieties are shipping.</p>
     </div>
@@ -136,6 +142,28 @@
       <text class="dial__m" x="200" y="196" text-anchor="middle" data-s-short>JAN</text>
       <text class="dial__s" x="200" y="220" text-anchor="middle" data-s-count>2 varieties</text>
     </svg>
+  </div>
+</section>
+
+<!-- 3b · destinations map -->
+<section class="dest" id="destinations" aria-label="Export destinations">
+  <header class="dest__head">
+    <p class="mono">Global reach, local touch</p>
+    <h2 class="h2">Where our produce <em>lands.</em></h2>
+    <p class="lede"><span data-dest-total>30</span> destinations across five regions and the Indian Ocean. Pick a region, then point at a country.</p>
+  </header>
+  <div class="dest__wrap">
+    <div class="dest__side">
+      <div class="dest__regions" role="group" aria-label="Regions" data-dest-regions></div>
+      <ul class="dest__list" data-dest-list aria-live="polite"></ul>
+    </div>
+    <figure class="dest__map">
+      <svg viewBox="22 4 868 378" role="img" aria-label="World map of our export destinations" data-dest-svg>
+        <g data-dest-land></g><g data-dest-arcs></g><g data-dest-pins></g>
+      </svg>
+      <div class="dest__tip" data-dest-tip hidden></div>
+      <figcaption class="mono">Lines start at our farms in Sharkia, Egypt</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -174,12 +202,11 @@
     <p class="lede">Our motto runs through planting, harvesting, packaging, storage and shipping. Turn a card to see what each certificate covers.</p>
   </header>
   <ul class="flips">
-    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><b>GLOBALG.A.P.</b><i>Turn</i></span><span class="flip__b"><b>Our farms</b>Certified for many years across the total planted area, and renewed every year.</span></button></li>
-    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><b>ISO 22000</b><i>Turn</i></span><span class="flip__b"><b>Our packing house</b>One of four certifications held by the packing house in Abou Hammad.</span></button></li>
-    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><b>ISO 14001</b><i>Turn</i></span><span class="flip__b"><b>Our packing house</b>One of four certifications held by the packing house in Abou Hammad.</span></button></li>
-    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><b>ISO 9001</b><i>Turn</i></span><span class="flip__b"><b>Our packing house</b>One of four certifications held by the packing house in Abou Hammad.</span></button></li>
-    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><b>OHSAS 18001</b><i>Turn</i></span><span class="flip__b"><b>Our packing house</b>One of four certifications held by the packing house in Abou Hammad.</span></button></li>
-    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Program</small><b>ISO 22005</b><i>Turn</i></span><span class="flip__b"><b>Traceability</b>Full transparency across the food and feed supply chain.</span></button></li>
+    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><img class="flip__img" src="media/certs/globalgap.jpg" alt="GLOBALG.A.P. logo" loading="lazy"><b>GLOBALG.A.P.</b><i>Turn</i></span><span class="flip__b"><b>Our farms</b>Certified for many years across the total planted area, and renewed every year.</span></button></li>
+    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><span class="flip__seal" aria-hidden="true">GRASP</span><b>GRASP</b><i>Turn</i></span><span class="flip__b"><b>Our farms</b>Certified for many years across the total planted area, and renewed every year.</span></button></li>
+    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><span class="flip__seal" aria-hidden="true">SMETA</span><b>SMETA “SEDEX”</b><i>Turn</i></span><span class="flip__b"><b>Our packing house</b>One of four certifications held by the packing house in Abou Hammad.</span></button></li>
+    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Certified</small><img class="flip__img" src="media/certs/iso22000.jpg" alt="ISO 22000 certified badge" loading="lazy"><b>ISO 22000</b><i>Turn</i></span><span class="flip__b"><b>Our packing house</b>One of four certifications held by the packing house in Abou Hammad.</span></button></li>
+    <li><button class="flip" aria-pressed="false"><span class="flip__f"><small>Program</small><img class="flip__img" src="media/certs/iso22005.jpg" alt="ISO 22005 logo" loading="lazy"><b>ISO 22005</b><i>Turn</i></span><span class="flip__b"><b>Traceability</b>Full transparency across the food and feed supply chain.</span></button></li>
   </ul>
   <figure class="iqf">
     <img src="assets/img/iqf.jpg" alt="Individually quick frozen berries and fruit pieces" loading="lazy">
@@ -199,8 +226,12 @@
       <legend><b>1</b>Crop</legend>
       <div class="chips" data-group="crop">
         <label><input type="radio" name="crop" value="Citrus" checked><span>Citrus</span></label>
+        <label><input type="radio" name="crop" value="Mandarins"><span>Mandarins</span></label>
+        <label><input type="radio" name="crop" value="Lemons"><span>Lemons</span></label>
         <label><input type="radio" name="crop" value="Grapes"><span>Grapes</span></label>
         <label><input type="radio" name="crop" value="Pomegranate"><span>Pomegranate</span></label>
+        <label><input type="radio" name="crop" value="Dates"><span>Dates</span></label>
+        <label><input type="radio" name="crop" value="Garlic"><span>Garlic</span></label>
         <label><input type="radio" name="crop" value="Onions"><span>Onions</span></label>
         <label><input type="radio" name="crop" value="Sweet potato"><span>Sweet potato</span></label>
         <label><input type="radio" name="crop" value="IQF frozen fruit"><span>IQF</span></label>
@@ -242,7 +273,7 @@
 <!-- 7 · group -->
 <section class="group" id="group" aria-label="Chairman and group">
   <figure class="group__chair">
-    <img src="assets/img/chairman.jpg" alt="Eng. Hamdy Soliman" loading="lazy">
+    <img src="assets/img/chairman.jpg?v=2" alt="Eng. Hamdy Soliman" loading="lazy">
     <figcaption>
       <blockquote>“We believe the secret to our success is our ethos of honesty, and above all passion in everything we do.”</blockquote>
       <p><b>Eng. Hamdy Soliman</b><span>Founder and Group Chairman, Misr Pyramids Group</span></p>
@@ -277,7 +308,7 @@
     <a class="play__mail" href="mailto:pai@mpg-eg.com">pai@mpg-eg.com</a>
     <div class="play__grid">
       <address><b>Head quarter</b>Pyramids for Agro Industries<br>Industrial Zone B, C, Block 22008, Piece 4<br>El Obour City, Cairo, Egypt<br>Post code 11828 · P.O. Box 216</address>
-      <p><b>Call</b><a href="tel:+20244874372">+2 02 44 874 372 / 3 / 4</a><br><a href="tel:+201009213160">+2 010 0921 3160</a><br><a href="tel:+201025464774">+2 010 2546 4774</a></p>
+      <p><b>Call</b><a href="tel:+201009213160">+2 010 0921 3160</a><br><a href="tel:+201025464774">+2 010 2546 4774</a><br><a href="tel:+201211119480">+2 012 1111 9480</a></p>
       <p><b>Packing house</b>Abou Hammad, Sharkia, Egypt<br><br><a href="https://www.mpg-eg.com" target="_blank" rel="noopener">www.mpg-eg.com</a></p>
     </div>
     <div class="play__bar">
@@ -289,7 +320,8 @@
 
 <div class="cursor" aria-hidden="true"></div>
 
-<script src="media.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="media.js?v=14"></script>
+<script>window.jsVectorMap = { addMap: (n, m) => { window.__WORLD = m; } };</script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

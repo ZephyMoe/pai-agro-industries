@@ -14,8 +14,9 @@
   /* ---------- shared: media layers ---------- */
   const makeLayer = (host, m) => {
     const el = document.createElement('div');
-    el.className = 'layer' + (m && m.soft ? ' soft' : '');
+    el.className = 'layer' + (m && m.soft ? ' soft' : '') + (m && !m.img ? ' blank' : '');
     if (m && m.img) el.style.backgroundImage = `url("${m.img}")`;
+    else if (m && m.tint) el.style.setProperty('--tint', m.tint);
     if (m && m.video) {
       const v = document.createElement('video');
       v.muted = true; v.playsInline = true; v.preload = 'none';
@@ -45,9 +46,13 @@
   /* ---------- 1 · crop stage ---------- */
   const CROPS = [
     { id: 'citrus', name: 'citrus', form: 'Citrus', lede: 'Navel and Valencia oranges from 2,000 hectares of our own farms in Sharkia and Sinai.' },
-    { id: 'grapes', name: 'grapes', form: 'Grapes', lede: 'Egyptian grapes, one of the four crops we specialise in exporting.' },
-    { id: 'pomegranate', name: 'pomegranates', form: 'Pomegranate', lede: 'Egyptian pomegranates, one of the four crops we specialise in exporting.' },
-    { id: 'onions', name: 'onions', form: 'Onions', lede: 'Egyptian onions, one of the four crops we specialise in exporting.' },
+    { id: 'mandarins', name: 'mandarins', form: 'Mandarins', lede: 'Egyptian mandarins: Fremont, Mirav, Murcott, Gold and Clementine.' },
+    { id: 'lemons', name: 'lemons', form: 'Lemons', lede: 'Egyptian lemons: Eureka.' },
+    { id: 'grapes', name: 'grapes', form: 'Grapes', lede: 'Egyptian grapes, one of the four crops we specialize in exporting.' },
+    { id: 'pomegranate', name: 'pomegranates', form: 'Pomegranate', lede: 'Egyptian pomegranates, one of the four crops we specialize in exporting.' },
+    { id: 'dates', name: 'dates', form: 'Dates', lede: 'Egyptian dates: Siwi and Medjool.' },
+    { id: 'garlic', name: 'garlic', form: 'Garlic', lede: 'Egyptian garlic, part of our fresh range.' },
+    { id: 'onions', name: 'onions', form: 'Onions', lede: 'Egyptian onions, one of the four crops we specialize in exporting.' },
     { id: 'sweetpotato', name: 'sweet potato', form: 'Sweet potato', lede: 'Egyptian sweet potato, part of our fresh range.' },
   ];
   const stage = $('.stage');
@@ -62,6 +67,7 @@
   dockBtns.forEach((b) => {
     const m = MEDIA.crops[b.dataset.crop];
     if (m && m.img) $('i', b).style.setProperty('--thumb', `url("${m.img}")`);
+    else if (m && m.tint) $('i', b).style.setProperty('--thumb', `radial-gradient(circle at 35% 30%, #fff8, ${m.tint} 55%)`);
   });
 
   const setCrop = (i, animate = true) => {
@@ -108,7 +114,7 @@
     { name: 'Planting', title: 'Planted on our own land', text: 'Pyramids owns 2,000 hectares of orange farms in Sharkia and Sinai. The farms have held GLOBALG.A.P. certification for many years across the total planted area, renewed every year.', facts: ['2,000 hectares', 'Sharkia · Sinai', 'GLOBALG.A.P.'] },
     { name: 'Harvesting', title: 'Up to 70,000 tons a year', text: 'Navel and Valencia oranges, all high quality and grown for export. Pyramids oranges are counted among the best Egyptian oranges.', facts: ['70,000 tons / year', 'Navel', 'Valencia'] },
     { name: 'Packaging', title: 'Two fully automatic lines', text: 'Our self-owned packing house in Abou Hammad, Sharkia covers 36,000 m². Its two lines sort, categorize, group, size and wax all types of citrus, up to 80,000 tons a season.', facts: ['36,000 m²', '80,000 tons / season', 'ISO 22000 · 14001 · 9001'] },
-    { name: 'Storage', title: 'Kept cold on site', text: 'The packing house is equipped with five cold stores of 3,000 m³ and a pre-cooling unit.', facts: ['5 cold stores', '3,000 m³', 'Pre-cooling unit'] },
+    { name: 'Storage', title: 'Kept cold on site', text: 'The packing house is equipped with cold stores with storage of 3,000 MT and a pre-cooling unit.', facts: ['7 cold stores', '3,000 MT', 'Pre-cooling unit'] },
     { name: 'Shipping', title: 'Traced all the way out', text: 'We run the ISO 22005 traceability program, giving full transparency across the food and feed supply chain, and ship in five export carton brands.', facts: ['ISO 22005', '5 carton brands', 'Global reach, local touch'] },
   ];
   const journey = $('.journey');
@@ -166,6 +172,115 @@
   journey.addEventListener('viewchange', (e) => showLayer(jLayers, jStage, e.detail));
   setP(0, false);
 
+  /* ---------- 3b · destinations map ---------- */
+  (() => {
+    const sec = $('.dest'); if (!sec) return;
+    const REGIONS = [
+      ['Europe', [['Netherlands', 'NL', 52.2, 5.3], ['United Kingdom', 'GB', 53, -1.5], ['Spain', 'ES', 40.2, -3.7], ['Sweden', 'SE', 59.3, 16], ['Russia', 'RU', 55.7, 37.6], ['Denmark', 'DK', 56, 9.5], ['Finland', 'FI', 61.9, 25.7], ['Croatia', 'HR', 45.1, 15.5], ['Germany', 'DE', 51, 10], ['Ireland', 'IE', 53.3, -7.9], ['Poland', 'PL', 52, 19.4]]],
+      ['Middle East', [['Bahrain', 'BH', 26.05, 50.55], ['Kuwait', 'KW', 29.3, 47.7], ['Oman', 'OM', 21.5, 56], ['Qatar', 'QA', 25.3, 51.2], ['Saudi Arabia', 'SA', 24, 45], ['United Arab Emirates', 'AE', 24, 54]]],
+      ['Far East', [['India', 'IN', 21, 78], ['Bangladesh', 'BD', 23.7, 90.3], ['Malaysia', 'MY', 3.5, 102], ['Indonesia', 'ID', -2.5, 118], ['China', 'CN', 34, 104]]],
+      ['North America', [['Canada', 'CA', 45.5, -75]]],
+      ['Latin America', [['Brazil', 'BR', -14, -51], ['Argentina', 'AR', -34, -64], ['Uruguay', 'UY', -32.8, -56]]],
+      ['Indian Ocean islands', [['Maldives', 'MV', 3.2, 73.2], ['Mauritius', 'MU', -20.3, 57.55], ['Mayotte', 'YT', -12.8, 45.15], ['Réunion', 'RE', -21.1, 55.5]]],
+    ];
+    const ALL = REGIONS.flatMap(([r, cs]) => cs.map(([name, iso, lat, lng]) => ({ name, iso, lat, lng, region: r })));
+    $('[data-dest-total]').textContent = ALL.length;
+    // Miller-style projection matching the jsvectormap "world" map (same maths as the export desk)
+    const R = 6381372, RAD = Math.PI / 180, BB = [[-20004297.151525836, -12671671.123330014], [20026572.39474939, 6930392.025135122]], MW = 900, MH = 440.70631074413296, CM = 11.5;
+    const proj = (lat, lng) => { if (lng < -180 + CM) lng += 360; const x = R * (lng - CM) * RAD, y = -R * Math.log(Math.tan((45 + .4 * lat) * RAD)) / .8; return [(x - BB[0][0]) / (BB[1][0] - BB[0][0]) * MW, (y - BB[0][1]) / (BB[1][1] - BB[0][1]) * MH]; };
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+    const svg = $('[data-dest-svg]'), gLand = $('[data-dest-land]'), gArcs = $('[data-dest-arcs]'), gPins = $('[data-dest-pins]');
+    const tip = $('[data-dest-tip]'), list = $('[data-dest-list]'), regBox = $('[data-dest-regions]');
+    const home = proj(30.6, 31.6);
+    const byIso = {};
+    let region = '', hot = '';
+
+    ALL.forEach((c, i) => {
+      const p = proj(c.lat, c.lng), mx = (home[0] + p[0]) / 2, my = (home[1] + p[1]) / 2 - Math.hypot(p[0] - home[0], p[1] - home[1]) * 0.22;
+      const d = `M${home[0].toFixed(1)} ${home[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+      c.arc = mk('path', { d, class: 'dest__arc' }, gArcs);
+      c.run = mk('path', { d, class: 'dest__arc dest__arc--run', style: `animation-delay:${(-i * 0.37).toFixed(2)}s` }, gArcs);
+      c.pin = mk('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.6, class: 'dest__pin', tabindex: 0, role: 'button', 'aria-label': `${c.name}, ${c.region}` }, gPins);
+      c.xy = p; byIso[c.iso] = c;
+    });
+    mk('circle', { cx: home[0], cy: home[1], r: 5, class: 'dest__home' }, gPins);
+    mk('text', { x: home[0] + 8, y: home[1] + 13, class: 'dest__homelab' }, gPins).textContent = 'Sharkia, Egypt';
+
+    const showTip = (c) => {
+      const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      tip.innerHTML = `<b>${c.name}</b><span>${c.region}</span>`;
+      tip.style.left = ((c.xy[0] - vb.x) / vb.width * r.width) + 'px';
+      tip.style.top = ((c.xy[1] - vb.y) / vb.height * r.height) + 'px';
+      tip.hidden = false;
+    };
+    const paint = () => {
+      ALL.forEach((c) => {
+        const on = !region || c.region === region, h = hot === c.iso;
+        c.arc.classList.toggle('off', !on); c.run.classList.toggle('off', !on);
+        c.pin.classList.toggle('off', !on); c.pin.classList.toggle('hot', h);
+        if (c.land) { c.land.classList.toggle('on', on); c.land.classList.toggle('hot', h); }
+      });
+      $$('button', regBox).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === region)));
+      $$('li', list).forEach((li) => li.classList.toggle('hot', li.dataset.iso === hot));
+      const c = byIso[hot]; if (c) showTip(c); else tip.hidden = true;
+    };
+    const setHot = (iso) => { hot = iso; paint(); };
+    const renderList = () => {
+      list.innerHTML = '';
+      REGIONS.filter(([r]) => !region || r === region).forEach(([r, cs]) => {
+        cs.forEach(([name, iso]) => {
+          const li = document.createElement('li'); li.dataset.iso = iso;
+          li.innerHTML = `<button type="button">${name}</button>`;
+          const b = li.firstChild;
+          b.addEventListener('pointerenter', () => setHot(iso)); b.addEventListener('focus', () => setHot(iso));
+          b.addEventListener('pointerleave', () => setHot('')); b.addEventListener('blur', () => setHot(''));
+          list.appendChild(li);
+        });
+      });
+    };
+    const chip = (label, r, n) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.r = r; b.className = 'dest__chip';
+      b.innerHTML = `${label} <span>${n}</span>`;
+      b.addEventListener('click', () => { region = region === r ? '' : r; hot = ''; renderList(); paint(); });
+      regBox.appendChild(b);
+    };
+    chip('All', '', ALL.length);
+    REGIONS.forEach(([r, cs]) => chip(r, r, cs.length));
+    ALL.forEach((c) => {
+      c.pin.addEventListener('pointerenter', () => setHot(c.iso)); c.pin.addEventListener('focus', () => setHot(c.iso));
+      c.pin.addEventListener('pointerleave', () => setHot('')); c.pin.addEventListener('blur', () => setHot(''));
+      c.pin.addEventListener('click', () => { region = c.region; renderList(); setHot(c.iso); });
+      c.pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') { region = c.region; renderList(); setHot(c.iso); } });
+    });
+    renderList(); paint();
+
+    // country shapes: loaded when the section comes near, from the jsvectormap "world" file (MIT licence)
+    const drawLand = () => {
+      const W = window.__WORLD; if (!W || !W.paths) return;
+      for (const k in W.paths) {
+        if (k === 'AQ') continue;
+        const c = byIso[k], el = mk('path', { d: W.paths[k].path, class: 'dest__land' + (c ? ' dest__land--to' : '') }, gLand);
+        if (c) {
+          c.land = el;
+          el.addEventListener('pointerenter', () => setHot(k)); el.addEventListener('pointerleave', () => setHot(''));
+          el.addEventListener('click', () => { region = c.region; renderList(); setHot(k); });
+        }
+      }
+      paint();
+    };
+    const lazy = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      lazy.disconnect();
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.3/maps/world.js';
+      s.async = true; s.crossOrigin = 'anonymous';
+      s.onload = drawLand; s.onerror = () => sec.classList.add('dest--noland');
+      document.head.appendChild(s);
+    }, { rootMargin: '600px 0px' });
+    lazy.observe(sec);
+  })();
+
   /* ---------- 3 · season dial ---------- */
   const dial = $('.dial');
   const labels = $('.dial__labels');
@@ -174,7 +289,7 @@
   const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
   const arc = (r, a0, a1) => { const [x0, y0] = polar(r, a0), [x1, y1] = polar(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
   $('.dial__arc--navel').setAttribute('d', arc(150, 319, 371));     // December to January
-  $('.dial__arc--valencia').setAttribute('d', arc(128, -11, 131));  // January to May
+  $('.dial__arc--valencia').setAttribute('d', arc(128, -11, 161));  // January to June
   MONTHS.forEach((m, i) => {
     const t = document.createElementNS(NS, 'text');
     const [x, y] = polar(182, i * 30);
@@ -191,7 +306,7 @@
   const readMonth = (i) => {
     if (i === month) return;
     month = i;
-    const navel = i === 11 || i === 0, val = i >= 0 && i <= 4;
+    const navel = i === 11 || i === 0, val = i >= 0 && i <= 5;
     $('[data-s-month]').textContent = MONTHS[i];
     $('[data-s-short]').textContent = MONTHS[i].slice(0, 3).toUpperCase();
     $('[data-s-navel]').classList.toggle('on', navel);
@@ -414,7 +529,7 @@
   $$('main > section[id], footer[id]').forEach((s) => spy.observe(s));
 
   const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.12 });
-  $$('.journey__head > *, .season__text > *, .dial, .cartons__head > *, .spin, .quality > header > *, .flips li, .iqf, .enquiry > header > *, .builder fieldset, .letter, .group__chair, .group__body > *, .play__body > *').forEach((el) => {
+  $$('.journey__head > *, .season__text > *, .dial, .dest__head > *, .dest__wrap, .cartons__head > *, .spin, .quality > header > *, .flips li, .iqf, .enquiry > header > *, .builder fieldset, .letter, .group__chair, .group__body > *, .play__body > *').forEach((el) => {
     const sibs = [...el.parentElement.children];
     el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 0.07 + 's');
     el.classList.add('rv'); rv.observe(el);
