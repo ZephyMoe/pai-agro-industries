@@ -45,7 +45,7 @@
 
   /* ---------- 1 · crop stage ---------- */
   const CROPS = [
-    { id: 'citrus', name: 'citrus', form: 'Citrus', lede: 'Navel and Valencia oranges from 2,000 hectares of our own farms in Sharkia and Sinai.' },
+    { id: 'citrus', name: 'oranges', form: 'Oranges', lede: 'Navel and Valencia oranges from 2,000 hectares of our own farms in Sharkia and Sinai.' },
     { id: 'mandarins', name: 'mandarins', form: 'Mandarins', lede: 'Egyptian mandarins: Fremont, Mirav, Murcott, Gold and Clementine.' },
     { id: 'lemons', name: 'lemons', form: 'Lemons', lede: 'Egyptian lemons: Eureka.' },
     { id: 'grapes', name: 'grapes', form: 'Grapes', lede: 'Egyptian grapes, one of the four crops we specialize in exporting.' },
@@ -66,7 +66,7 @@
 
   dockBtns.forEach((b) => {
     const m = MEDIA.crops[b.dataset.crop];
-    if (m && m.img) $('i', b).style.setProperty('--thumb', `url("${m.img}")`);
+    if (m && (m.thumb || m.img)) $('i', b).style.setProperty('--thumb', `url("${m.thumb || m.img}")`);
     else if (m && m.tint) $('i', b).style.setProperty('--thumb', `radial-gradient(circle at 35% 30%, #fff8, ${m.tint} 55%)`);
   });
 
@@ -378,7 +378,7 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); snapSpin(sa + 72); }
   });
   $$('[data-spin]').forEach((b) => b.addEventListener('click', () => snapSpin(sa - 72 * +b.dataset.spin)));
-  $('[data-c-pick]').addEventListener('click', () => { pickRadio('crop', 'Citrus'); pickRadio('brand', cards[front()].dataset.name); });
+  $('[data-c-pick]').addEventListener('click', () => { pickRadio('crop', 'Oranges'); pickRadio('brand', cards[front()].dataset.name); });
   renderSpin(false);
 
   /* ---------- 5 · flip cards + accordion ---------- */
@@ -406,7 +406,7 @@
   }
   const val = (name) => { const el = form.elements[name]; return (el && el.value || '').trim(); };
   function writeLetter() {
-    const crop = val('crop'), citrus = crop === 'Citrus';
+    const crop = val('crop'), citrus = crop === 'Oranges';
     $('[data-citrus-only]').disabled = !citrus;
     const rows = [['Product', crop]];
     if (citrus) rows.push(['Carton brand', val('brand')]);

@@ -119,7 +119,7 @@ section, footer { position: relative; scroll-margin-top: 0; }
 .dock { display: flex; gap: .6rem; margin-top: clamp(2rem, 5vh, 4rem); flex-wrap: wrap; }
 .dock__btn { display: flex; align-items: center; gap: .7rem; padding: .4rem 1.1rem .4rem .4rem; border-radius: 999px; background: rgba(255, 255, 255, .85); box-shadow: inset 0 0 0 1.5px var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 600; font-size: .9rem; transition: background .4s, box-shadow .4s, transform .4s var(--ease); }
 .dock__btn:hover { transform: translateY(-3px); }
-.dock__btn i { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--thumb, var(--moss)) 76% 62% / 290%; box-shadow: 0 0 0 2px var(--night); position: relative; }
+.dock__btn i { width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--thumb, var(--moss)) center / cover; box-shadow: 0 0 0 2px var(--night); position: relative; }
 .dock__btn[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 40px -14px var(--accent); }
 .dock__btn[aria-selected="true"] i::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(var(--accent-ink) var(--t, 0turn), transparent 0); -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%); mask: radial-gradient(circle, transparent 62%, #000 64%); }
 .stage__hint { margin-top: 1rem; }
