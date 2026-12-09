@@ -113,7 +113,7 @@
   const STAGES = [
     { name: 'Planting', title: 'Planted on our own land', text: 'Pyramids owns 2,000 hectares of orange farms in Sharkia and Sinai. The farms have held GLOBALG.A.P. certification for many years across the total planted area, renewed every year.', facts: ['2,000 hectares', 'Sharkia · Sinai', 'GLOBALG.A.P.'] },
     { name: 'Harvesting', title: 'Up to 70,000 tons a year', text: 'Navel and Valencia oranges, all high quality and grown for export. Pyramids oranges are counted among the best Egyptian oranges.', facts: ['70,000 tons / year', 'Navel', 'Valencia'] },
-    { name: 'Packaging', title: 'Two fully automatic lines', text: 'Our self-owned packing house in Abou Hammad, Sharkia covers 36,000 m². Its two lines sort, categorize, group, size and wax all types of citrus, up to 80,000 tons a season.', facts: ['36,000 m²', '80,000 tons / season', 'ISO 22000 · 14001 · 9001'] },
+    { name: 'Packaging', title: 'Two fully automatic lines', text: 'Our self-owned packing house in Abou Hammad, Sharkia covers 36,000 m². Its two lines sort, categorize, group, size and wax all types of citrus, up to 50,000 tons a season.', facts: ['36,000 m²', '50,000 tons / season', 'ISO 22000 · 14001 · 9001'] },
     { name: 'Storage', title: 'Kept cold on site', text: 'The packing house is equipped with cold stores with storage of 3,000 MT and a pre-cooling unit.', facts: ['7 cold stores', '3,000 MT', 'Pre-cooling unit'] },
     { name: 'Shipping', title: 'Traced all the way out', text: 'We run the ISO 22005 traceability program, giving full transparency across the food and feed supply chain, and ship in five export carton brands.', facts: ['ISO 22005', '5 carton brands', 'Global reach, local touch'] },
   ];
