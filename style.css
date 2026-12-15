@@ -177,7 +177,7 @@ section, footer { position: relative; scroll-margin-top: 0; }
 .season__read ul { display: grid; gap: .5rem; margin-top: 1rem; }
 .season__read li { display: flex; align-items: center; gap: .7rem; font-weight: 700; opacity: .32; transition: opacity .35s; }
 .season__read li span { margin-left: auto; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 400; color: var(--dim); }
-.season__read li i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--navel); }
+.season__read li i { width: .9rem; height: .9rem; border-radius: 50%; background: var(--c, var(--navel)); flex: none; }
 .season__read li[data-s-valencia] i { background: var(--valencia); }
 .season__read li.on { opacity: 1; }
 .season__read p { margin-top: .9rem; color: var(--dim); font-size: .95rem; }
@@ -188,7 +188,18 @@ section, footer { position: relative; scroll-margin-top: 0; }
 .dial:active { cursor: grabbing; }
 .dial svg { width: 100%; height: auto; overflow: visible; }
 .dial__ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.dial__arc { fill: none; stroke-width: 15; stroke-linecap: round; }
+.dial__arc { fill: none; stroke-width: 5.4; stroke-linecap: round; transition: opacity .35s, stroke-width .35s; }
+.dial__arc.dim { opacity: .13; }
+.dial__arc.sel { stroke-width: 8.5; }
+.season__crops { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.4rem; }
+.season__crops button { display: inline-flex; align-items: center; gap: .45em; padding: .42em .85em; border-radius: 999px; font-size: .8rem; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .25s, color .25s, box-shadow .25s; }
+.season__crops button:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+.season__crops button i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+.season__crops button[aria-pressed="true"] { background: var(--text); color: var(--night); box-shadow: none; }
+.season__read ul.all { grid-template-columns: 1fr 1fr; gap: .45rem 1.4rem; }
+.season__read ul.all li { flex-wrap: wrap; font-size: .9rem; row-gap: 0; }
+.season__read ul.all li span { flex-basis: 100%; margin-left: 0; padding-left: 1.6rem; font-size: .6rem; }
+@media (max-width: 520px) { .season__read ul.all { grid-template-columns: 1fr; } }
 .dial__arc--navel { stroke: var(--navel); }
 .dial__arc--valencia { stroke: var(--valencia); }
 .dial__labels text { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; fill: var(--dim); text-anchor: middle; dominant-baseline: middle; cursor: pointer; transition: fill .3s; }

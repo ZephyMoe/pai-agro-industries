@@ -284,18 +284,50 @@
     lazy.observe(sec);
   })();
 
-  /* ---------- 3 · season dial ---------- */
+  /* ---------- 3 · harvest calendar dial ---------- */
+  // Each entry is one ring on the dial. Months are 0 = January; a season may wrap past December.
+  const SEASONS = [
+    { crop: 'oranges', name: 'Navel oranges', from: 11, to: 0, color: '#FF8A1F' },
+    { crop: 'oranges', name: 'Valencia oranges', from: 0, to: 5, color: '#F6C544' },
+    { crop: 'grapefruit', name: 'Grapefruit', from: 10, to: 0, color: '#F7836B' },
+    { crop: 'lemons', name: 'Lemons', from: 9, to: 2, color: '#E0BD12' },
+    { crop: 'grapes', name: 'Grapes', from: 4, to: 6, color: '#93B628' },
+    { crop: 'strawberries', name: 'Strawberries', from: 11, to: 3, color: '#EE3B4A' },
+    { crop: 'pomegranate', name: 'Pomegranates', from: 8, to: 10, color: '#A51F3A' },
+    { crop: 'dates', name: 'Dates', from: 8, to: 10, color: '#9C5A2C' },
+    { crop: 'garlic', name: 'Garlic', from: 1, to: 3, color: '#B3A07A' },
+    { crop: 'onions', name: 'Onions', from: 3, to: 8, color: '#A3306C' },
+    { crop: 'potatoes', name: 'Potatoes', from: 3, to: 8, color: '#D4A853' },
+    { crop: 'sweetpotato', name: 'Sweet potato', from: 7, to: 1, color: '#E2678F' },
+  ];
+  const SEASON_CROPS = [
+    ['all', 'All crops'], ['oranges', 'Oranges'], ['grapefruit', 'Grapefruit'], ['lemons', 'Lemons'],
+    ['grapes', 'Grapes'], ['strawberries', 'Strawberries'], ['pomegranate', 'Pomegranate'], ['dates', 'Dates'],
+    ['garlic', 'Garlic'], ['onions', 'Onions'], ['potatoes', 'Potatoes'], ['sweetpotato', 'Sweet potato'],
+  ];
+  const inSeason = (s, i) => (s.from <= s.to ? i >= s.from && i <= s.to : i >= s.from || i <= s.to);
+  const range = (s) => `${MONTHS[s.from].slice(0, 3)} to ${MONTHS[s.to].slice(0, 3)}`;
   const dial = $('.dial');
   const labels = $('.dial__labels');
-  const monthBtns = [];
+  const arcsG = $('.dial__arcs');
+  const monthBtns = [], cropBtns = [];
   const NS = 'http://www.w3.org/2000/svg';
   const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
   const arc = (r, a0, a1) => { const [x0, y0] = polar(r, a0), [x1, y1] = polar(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
-  $('.dial__arc--navel').setAttribute('d', arc(150, 319, 371));     // December to January
-  $('.dial__arc--valencia').setAttribute('d', arc(128, -11, 161));  // January to June
+  // one ring per season, outermost first
+  const ringArcs = SEASONS.map((s, k) => {
+    const r = 154 - k * 7.4;
+    const to = s.to < s.from ? s.to + 12 : s.to;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', 'dial__arc');
+    p.setAttribute('d', arc(r, s.from * 30 - 12, to * 30 + 12));
+    p.style.stroke = s.color;
+    arcsG.appendChild(p);
+    return p;
+  });
   MONTHS.forEach((m, i) => {
     const t = document.createElementNS(NS, 'text');
-    const [x, y] = polar(182, i * 30);
+    const [x, y] = polar(184, i * 30);
     t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1));
     t.textContent = m.slice(0, 3).toUpperCase();
     t.addEventListener('click', () => setMonth(i));
@@ -305,19 +337,62 @@
     b.addEventListener('click', () => setMonth(i));
     $('.season__months').appendChild(b); monthBtns.push(b);
   });
-  let month = -1, handA = 0;
+  let month = -1, handA = 0, sCrop = 'all';
+  SEASON_CROPS.forEach(([id, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const first = SEASONS.find((s) => s.crop === id);
+    if (first) { const dot = document.createElement('i'); dot.style.setProperty('--c', first.color); b.appendChild(dot); }
+    b.appendChild(document.createTextNode(label));
+    b.addEventListener('click', () => { sCrop = id; renderSeason(); });
+    $('[data-s-crops]').appendChild(b); cropBtns.push([id, b]);
+  });
+  const renderSeason = () => {
+    const i = month;
+    const mine = SEASONS.filter((s) => sCrop === 'all' || s.crop === sCrop);
+    cropBtns.forEach(([id, b]) => b.setAttribute('aria-pressed', id === sCrop));
+    ringArcs.forEach((p, k) => {
+      const s = SEASONS[k], pick = sCrop === 'all' || s.crop === sCrop;
+      p.classList.toggle('dim', !pick);
+      p.classList.toggle('sel', pick && sCrop !== 'all');
+    });
+    const ul = $('[data-s-list]');
+    ul.classList.toggle('all', sCrop === 'all');
+    ul.textContent = '';
+    mine.forEach((s) => {
+      const li = document.createElement('li');
+      li.className = inSeason(s, i) ? 'on' : '';
+      const dot = document.createElement('i'); dot.style.setProperty('--c', s.color);
+      const span = document.createElement('span'); span.textContent = range(s);
+      li.append(dot, document.createTextNode(s.name), span);
+      ul.appendChild(li);
+    });
+    const now = mine.filter((s) => inSeason(s, i));
+    const cropsNow = [...new Set(now.map((s) => s.crop))].length;
+    let count, note;
+    if (sCrop === 'all') {
+      const total = new Set(SEASONS.map((s) => s.crop)).size;
+      count = cropsNow ? `${cropsNow} ${cropsNow === 1 ? 'crop' : 'crops'}` : 'Off season';
+      note = cropsNow ? `${cropsNow} of our ${total} crops are shipping in ${MONTHS[i]}.` : `Nothing is in season in ${MONTHS[i]}.`;
+    } else if (sCrop === 'oranges') {
+      count = now.length === 2 ? '2 varieties' : now.length ? '1 variety' : 'Off season';
+      note = now.length === 2 ? 'Both varieties are shipping.' : now.length ? `${now[0].name} are shipping.` : 'Between orange seasons. Ask us about our other crops.';
+    } else {
+      const s = mine[0];
+      count = now.length ? 'In season' : 'Off season';
+      note = now.length ? `${s.name} ${s.name.endsWith('s') ? 'are' : 'is'} shipping in ${MONTHS[i]}.` : `${s.name} ${s.name.endsWith('s') ? 'ship' : 'ships'} from ${MONTHS[s.from]} to ${MONTHS[s.to]}.`;
+    }
+    $('[data-s-count]').textContent = count;
+    $('[data-s-note]').textContent = note;
+  };
   const readMonth = (i) => {
     if (i === month) return;
     month = i;
-    const navel = i === 11 || i === 0, val = i >= 0 && i <= 5;
     $('[data-s-month]').textContent = MONTHS[i];
     $('[data-s-short]').textContent = MONTHS[i].slice(0, 3).toUpperCase();
-    $('[data-s-navel]').classList.toggle('on', navel);
-    $('[data-s-valencia]').classList.toggle('on', val);
-    $('[data-s-count]').textContent = navel && val ? '2 varieties' : navel || val ? '1 variety' : 'Between seasons';
-    $('[data-s-note]').textContent = navel && val ? 'Both varieties are shipping.' : navel ? 'Navel oranges are shipping.' : val ? 'Valencia oranges are shipping.' : 'Between orange seasons. Ask us about our other crops.';
     $$('text', labels).forEach((t, k) => t.classList.toggle('now', k === i));
     monthBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    renderSeason();
   };
   const setMonth = (i) => {
     const target = i * 30;
@@ -341,7 +416,7 @@
   const dEnd = () => { if (!dDrag) return; dDrag = false; dial.classList.remove('dragging'); setMonth(month); };
   dial.addEventListener('pointerup', dEnd);
   dial.addEventListener('pointercancel', dEnd);
-  setMonth(0);
+  setMonth(new Date().getMonth());
 
   /* ---------- 4 · carton carousel ---------- */
   const spin = $('.spin');
