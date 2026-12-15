@@ -28,6 +28,9 @@ body[data-crop="mandarins"] { --accent: #FF9F1C; --accent-ink: #1F1000; --accent
 body[data-crop="lemons"] { --accent: #F2D21B; --accent-ink: #1E1A00; --accent-t: #8A7400; }
 body[data-crop="dates"] { --accent: #C9783E; --accent-ink: #1E0D02; --accent-t: #8B4513; }
 body[data-crop="garlic"] { --accent: #D9CBB0; --accent-ink: #1F1A10; --accent-t: #7A6A48; }
+body[data-crop="grapefruit"] { --accent: #F7836B; --accent-ink: #250A04; --accent-t: #C2412A; }
+body[data-crop="strawberries"] { --accent: #EE3B4A; --accent-ink: #FFFFFF; --accent-t: #B81E2C; }
+body[data-crop="potatoes"] { --accent: #D9B26A; --accent-ink: #1F1606; --accent-t: #85622A; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--accent) var(--night); -webkit-text-size-adjust: 100%; }

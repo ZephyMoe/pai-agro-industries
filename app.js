@@ -48,11 +48,14 @@
     { id: 'citrus', name: 'oranges', form: 'Oranges', lede: 'Navel and Valencia oranges from 2,000 hectares of our own farms in Sharkia and Sinai.' },
     { id: 'mandarins', name: 'mandarins', form: 'Mandarins', lede: 'Egyptian mandarins: Fremont, Mirav, Murcott, Gold and Clementine.' },
     { id: 'lemons', name: 'lemons', form: 'Lemons', lede: 'Egyptian lemons: Eureka.' },
+    { id: 'grapefruit', name: 'grapefruit', form: 'Grapefruit', lede: 'Egyptian grapefruit, part of our citrus range.' },
     { id: 'grapes', name: 'grapes', form: 'Grapes', lede: 'Egyptian grapes, one of the four crops we specialize in exporting.' },
+    { id: 'strawberries', name: 'strawberries', form: 'Strawberries', lede: 'Egyptian strawberries, part of our fresh range.' },
     { id: 'pomegranate', name: 'pomegranates', form: 'Pomegranate', lede: 'Egyptian pomegranates, one of the four crops we specialize in exporting.' },
     { id: 'dates', name: 'dates', form: 'Dates', lede: 'Egyptian dates: Siwi and Medjool.' },
     { id: 'garlic', name: 'garlic', form: 'Garlic', lede: 'Egyptian garlic, part of our fresh range.' },
     { id: 'onions', name: 'onions', form: 'Onions', lede: 'Egyptian onions, one of the four crops we specialize in exporting.' },
+    { id: 'potatoes', name: 'potatoes', form: 'Potatoes', lede: 'Egyptian potatoes, part of our fresh range.' },
     { id: 'sweetpotato', name: 'sweet potato', form: 'Sweet potato', lede: 'Egyptian sweet potato, part of our fresh range.' },
   ];
   const stage = $('.stage');
