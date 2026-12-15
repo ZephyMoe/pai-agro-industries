@@ -289,6 +289,7 @@
   const SEASONS = [
     { crop: 'oranges', name: 'Navel oranges', from: 11, to: 0, color: '#FF8A1F' },
     { crop: 'oranges', name: 'Valencia oranges', from: 0, to: 5, color: '#F6C544' },
+    { crop: 'mandarins', name: 'Mandarins', from: 10, to: 2, color: '#E8590C' },
     { crop: 'grapefruit', name: 'Grapefruit', from: 10, to: 0, color: '#F7836B' },
     { crop: 'lemons', name: 'Lemons', from: 9, to: 2, color: '#E0BD12' },
     { crop: 'grapes', name: 'Grapes', from: 4, to: 6, color: '#93B628' },
@@ -301,7 +302,7 @@
     { crop: 'sweetpotato', name: 'Sweet potato', from: 7, to: 1, color: '#E2678F' },
   ];
   const SEASON_CROPS = [
-    ['all', 'All crops'], ['oranges', 'Oranges'], ['grapefruit', 'Grapefruit'], ['lemons', 'Lemons'],
+    ['all', 'All crops'], ['oranges', 'Oranges'], ['mandarins', 'Mandarins'], ['grapefruit', 'Grapefruit'], ['lemons', 'Lemons'],
     ['grapes', 'Grapes'], ['strawberries', 'Strawberries'], ['pomegranate', 'Pomegranate'], ['dates', 'Dates'],
     ['garlic', 'Garlic'], ['onions', 'Onions'], ['potatoes', 'Potatoes'], ['sweetpotato', 'Sweet potato'],
   ];
@@ -316,7 +317,7 @@
   const arc = (r, a0, a1) => { const [x0, y0] = polar(r, a0), [x1, y1] = polar(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
   // one ring per season, outermost first
   const ringArcs = SEASONS.map((s, k) => {
-    const r = 154 - k * 7.4;
+    const r = 154 - k * 7;
     const to = s.to < s.from ? s.to + 12 : s.to;
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('class', 'dial__arc');
