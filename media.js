@@ -18,7 +18,7 @@ window.PAI_MEDIA = {
     dates:       { img: 'media/dates.jpg', thumb: 'media/thumbs/dates.jpg', ai: true },
     garlic:      { img: 'media/garlic.jpg', thumb: 'media/thumbs/garlic.jpg', ai: true },
     onions:      { img: 'media/onions.jpg', thumb: 'media/thumbs/onions.jpg', ai: true },
-    potatoes:    { img: 'media/potatoes.jpg', thumb: 'media/thumbs/potatoes.jpg', ai: true },
+    potatoes:    { img: 'media/potatoes.jpg?v=2', thumb: 'media/thumbs/potatoes.jpg?v=2', ai: true },
     sweetpotato: { img: 'media/sweetpotato.jpg', thumb: 'media/thumbs/sweetpotato.jpg', ai: true },
   },
   journey: [
