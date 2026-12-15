@@ -273,7 +273,7 @@ section, footer { position: relative; scroll-margin-top: 0; }
 /* ---------- 5 · quality ---------- */
 .quality { padding: clamp(5rem, 11vw, 9rem) var(--pad); }
 .quality .lede { max-width: 48ch; }
-.flips { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.6rem, 1.2vw, 1.2rem); margin-top: clamp(2.5rem, 5vw, 4rem); perspective: 1400px; }
+.flips { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(.6rem, 1.2vw, 1.2rem); margin-top: clamp(2.5rem, 5vw, 4rem); perspective: 1400px; }
 .flip { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; transform-style: preserve-3d; transition: transform .8s var(--ease); text-align: left; }
 .flip[aria-pressed="true"] { transform: rotateY(180deg); }
 .flip:hover:not([aria-pressed="true"]) { transform: rotateY(18deg) translateY(-6px); }
@@ -282,7 +282,7 @@ section, footer { position: relative; scroll-margin-top: 0; }
 .flip__f small { font-family: var(--mono); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .flip__img { display: block; width: 72%; max-height: 52%; aspect-ratio: 1; object-fit: contain; margin: .8rem auto 0; mix-blend-mode: multiply; }
 .flip__seal { display: grid; place-items: center; width: 58%; aspect-ratio: 1; margin: 1rem auto 0; border-radius: 50%; border: 2px dashed var(--accent-t); color: var(--accent-t); font-family: var(--mono); font-size: clamp(.7rem, 1vw, .9rem); letter-spacing: .1em; font-weight: 500; }
-.flip__f b { margin-top: auto; font-family: var(--display); font-weight: 400; font-size: clamp(1.15rem, 1.7vw, 1.8rem); line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.flip__f b { margin-top: auto; font-family: var(--display); font-weight: 400; font-size: clamp(1.05rem, 1.4vw, 1.6rem); line-height: 1.05; letter-spacing: -.02em; overflow-wrap: normal; word-break: keep-all; }
 .flip__f i { font-style: normal; font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-t); margin-top: .6rem; }
 .flip__f i::after { content: " ↻"; }
 .flip__b { background: var(--accent); color: var(--accent-ink); transform: rotateY(180deg); font-size: .9rem; line-height: 1.4; font-weight: 600; justify-content: flex-end; }
